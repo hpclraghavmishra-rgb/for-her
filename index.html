@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(120deg, #ffdde1, #ee9ca7);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #ee9ca7;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e26d7a;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="step1">
+  <h2>Hey love ❤️</h2>
+  <p>I made something for you.<br>Please click slowly.</p>
+  <button onclick="nextStep('step1','step2')">I promise</button>
+</div>
+
+<div class="card hidden" id="step2">
+  <h3>How are you feeling right now?</h3>
+  <button onclick="showFeeling('happy')">😊 Happy</button><br>
+  <button onclick="showFeeling('miss')">😔 Missing you</button><br>
+  <button onclick="showFeeling('curious')">😌 Curious</button>
+</div>
+
+<div class="card hidden" id="feeling"></div>
+
+<div class="card hidden" id="step3">
+  <p>Put your headphones on 🎧</p>
+  <iframe width="300" height="80"
+    src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1"
+    frameborder="0"
+    allow="autoplay">
+  </iframe>
+  <p>This song feels like you.</p>
+  <button onclick="nextStep('step3','step4')">Continue</button>
+</div>
+
+<div class="card hidden" id="step4">
+  <p>Do you remember this moment?</p>
+  <p><strong>That day. That place. That feeling.</strong></p>
+  <p>That’s when I knew I was falling for you.</p>
+  <button onclick="nextStep('step4','step5')">One last thing</button>
+</div>
+
+<div class="card hidden" id="step5">
+  <h3>I choose you.</h3>
+  <p>Again. Always.</p>
+  <p style="font-size:12px;opacity:0.6;" onclick="secret()">❤️</p>
+</div>
+
+<div class="card hidden" id="secret">
+  <p>You weren’t supposed to find this.</p>
+  <p>But I love that you did.</p>
+</div>
+
+<script>
+  function nextStep(hide, show) {
+    document.getElementById(hide).classList.add("hidden");
+    document.getElementById(show).classList.remove("hidden");
+  }
+
+  function showFeeling(type) {
+    document.getElementById("step2").classList.add("hidden");
+    const feeling = document.getElementById("feeling");
+    feeling.classList.remove("hidden");
+
+    if (type === "happy") {
+      feeling.innerHTML = "<p>Your happiness is my favorite thing in the world.</p><button onclick=\"nextStep('feeling','step3')\">Continue</button>";
+    }
+    if (type === "miss") {
+      feeling.innerHTML = "<p>I wish I was with you right now.</p><button onclick=\"nextStep('feeling','step3')\">Continue</button>";
+    }
+    if (type === "curious") {
+      feeling.innerHTML = "<p>I love that about you.</p><button onclick=\"nextStep('feeling','step3')\">Continue</button>";
+    }
+  }
+
+  function secret() {
+    document.getElementById("step5").classList.add("hidden");
+    document.getElementById("secret").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
